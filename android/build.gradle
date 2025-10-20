@@ -25,7 +25,14 @@ android {
         versionCode 1
         versionName "1.0"
         ndk {
-            abiFilters "armeabi-v7a", "x86"
+            abiFilters "armeabi-v7a"
+        }
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON",
+                          "-DCMAKE_CXX_FLAGS=-fPIC",
+                          "-DCMAKE_C_FLAGS=-fPIC"
+            }
         }
     }
 
@@ -44,7 +51,8 @@ dependencies {
     implementation 'org.jmdns:jmdns:3.5.4'
     implementation "com.facebook.react:react-native:${safeExtGet('reactNativeVersion', '+')}"
     // https://mvnrepository.com/artifact/com.github.andriydruk/rx2dnssd
-    api group: 'com.github.andriydruk', name: 'rx2dnssd', version: '0.9.16'
+    // api group: 'com.github.andriydruk', name: 'rx2dnssd', version: '0.9.16'
+    api group: 'com.github.jwh-hutchison', name: 'RxDNSSD', version: '0.9.20'
     // https://mvnrepository.com/artifact/org.apache.commons/commons-lang3
     api group: 'org.apache.commons', name: 'commons-lang3', version: '3.11'
 }
